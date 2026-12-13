@@ -1,75 +1,130 @@
-# React + TypeScript + Vite
+# CareerTrack AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A career management platform built with React and TypeScript to help job seekers organize, track and analyze their job applications.
 
-Currently, two official plugins are available:
+## About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+CareerTrack AI is an ongoing personal portfolio project focused on modern frontend architecture, type-safe development, reusable components and software engineering best practices.
 
-## React Compiler
+The long-term goal is to develop a full-stack application with AI-powered career insights.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Implemented Features
 
-## Expanding the ESLint configuration
+- Track multiple job applications.
+- Update application statuses dynamically.
+- Edit and validate salary information.
+- View real-time dashboard statistics.
+- Analyze application status and work mode distribution.
+- Calculate the percentage of applications in the interview stage.
+- Manage missing and optional application data.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Technology Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Technology | Purpose |
+|---|---|
+| React | Component-based user interface |
+| TypeScript | Type-safe application development |
+| Vite | Development and build tooling |
+| CSS | Application styling |
+| ESLint | Code quality |
+| Git & GitHub | Version control |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technical Concepts Demonstrated
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- TypeScript interfaces, union types and generics
+- TypeScript Record utility type
+- React hooks and state management
+- Reusable components and typed props
+- Callback props and lifting state up
+- Controlled inputs and validation
+- Immutable object and array updates
+- Derived state
+- Array methods: map, filter and reduce
+- Separation of concerns
 
+## Project Architecture
+
+```text
+src/
+├── components/
+│   ├── DashboardStats.tsx
+│   └── JobCard.tsx
+├── data/
+│   └── mockApplications.ts
+├── types/
+│   └── application.ts
+├── App.tsx
+├── App.css
+├── index.css
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Clone the repository:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/rajeevaabhignya/careertrack-ai.git
+cd careertrack-ai
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build the application:
+
+```bash
+npm run build
+```
+
+Run code quality checks:
+
+```bash
+npm run lint
+```
+
+## Development Roadmap
+
+- [x] React and TypeScript project initialization
+- [x] Type-safe application data models
+- [x] Reusable job card components
+- [x] Application status and salary management
+- [x] Interactive dashboard statistics
+- [ ] Add and delete applications
+- [ ] Search, filtering and sorting
+- [ ] Responsive UI with Tailwind CSS
+- [ ] Kanban board
+- [ ] REST API integration
+- [ ] PostgreSQL database
+- [ ] Authentication and authorization
+- [ ] AI-powered job description analysis
+- [ ] Automated testing
+- [ ] Docker and CI/CD
+- [ ] Production deployment
+
+## Current Development Status
+
+This project is under active development. It currently uses fictional mock application data and in-memory React state. Changes are reset when the application reloads.
+
+## Learning Objectives
+
+This project applies and extends knowledge acquired through the following LinkedIn Learning courses:
+
+- React: Using TypeScript
+- TypeScript for JavaScript Developers
+- AI for React Developers — planned practical application
+
+## Author
+
+Rajeeva Abhignya Pamidikalwa
+
+React Frontend Developer | Web Developer | M.Sc. Computer Science
