@@ -31,29 +31,97 @@ function App() {
   }
 
 
+
   return (
-    <main>
-      <h1>{projectName}</h1>
-      <p>{description}</p>
-      <p>Version: {version.toFixed(1)}</p>
-      <section>
+    <div className="app-layout">
+
+      <aside className="sidebar">
+
+        <div className="brand">
+          <div className="brand-logo">CT</div>
+
+          <div>
+            <h2>{projectName}</h2>
+            <span>Career Workspace</span>
+          </div>
+        </div>
+
+        <nav className="navigation" aria-label="Main navigation">
+
+          <span className="nav-heading">WORKSPACE</span>
+
+          <a href="#dashboard">
+            Overview
+          </a>
+
+          <a href="#applications">
+            Job Applications
+          </a>
+
+        </nav>
+
+        <div className="sidebar-footer">
+          <p>CareerTrack AI</p>
+          <span>Version {version.toFixed(1)}</span>
+        </div>
+
+      </aside>
+
+      <main className="main-content">
+
+        <header className="topbar">
+          <span>Workspace / Overview</span>
+
+          <div className="profile-avatar" aria-label="Portfolio author">
+            RA
+          </div>
+        </header>
+
+        <div className="page-heading">
+          <span className="eyebrow">CAREER MANAGEMENT</span>
+          <h1>Your career dashboard</h1>
+          <p>{description}</p>
+        </div>
+
+        <div id="dashboard">
           <DashboardStats jobs={jobs} />
-      </section>
-      {jobs.map(job => (
-        <JobCard
-          key={job.id}
-          job={job}
-          onStatusChange={status =>
-            updateStatus(job.id, status)
-          }
-          onSalaryChange={salary =>
-            updateSalary(job.id, salary)
-          }
-        />
-      ))}
-      <br />
-    </main>
+        </div>
+
+        <section id="applications" className="applications-section">
+
+          <div className="section-heading">
+            <h2>Job Applications</h2>
+            <span>{jobs.length} applications</span>
+          </div>
+
+          <div className="jobs-grid">
+
+            {jobs.map(job => (
+              <JobCard
+                key={job.id}
+                job={job}
+                onStatusChange={status =>
+                  updateStatus(job.id, status)
+                }
+                onSalaryChange={salary =>
+                  updateSalary(job.id, salary)
+                }
+              />
+            ))}
+
+          </div>
+
+        </section>
+
+        <footer className="main-footer">
+          CareerTrack AI — Personal Portfolio Project
+        </footer>
+
+      </main>
+
+    </div>
   );
+
 }
 
 export default App;
