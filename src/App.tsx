@@ -4,6 +4,7 @@ import type { ApplicationStatus, JobApplication } from './types/application';
 import JobCard from "./components/JobCard";
 import { mockApplications } from "./data/mockApplications";
 import DashboardStats from "./components/DashboardStats";
+import { LayoutDashboard, BriefcaseBusiness } from "lucide-react";
 
 
 
@@ -47,17 +48,17 @@ function App() {
         </div>
 
         <nav className="navigation" aria-label="Main navigation">
-
           <span className="nav-heading">WORKSPACE</span>
 
           <a href="#dashboard">
+            <LayoutDashboard size={18} aria-hidden="true" />
             Overview
           </a>
 
           <a href="#applications">
+            <BriefcaseBusiness size={18} aria-hidden="true" />
             Job Applications
           </a>
-
         </nav>
 
         <div className="sidebar-footer">

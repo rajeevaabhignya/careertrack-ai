@@ -39,9 +39,9 @@ function JobCard({ job, onStatusChange, onSalaryChange }: JobCardProps) {
                 {job.status}
             </span>
 
-            <div className="job-meta">
-                <span>{job.location}</span>
-                <span>{job.workMode}</span>
+            <div className="job-meta">            
+                <span><job.iconLocation size={10} aria-hidden="true" />{job.location}</span>
+                <span><job.iconWorkMode size={10} aria-hidden="true" />{job.workMode}</span>
             </div>
 
             <div className="job-salary">
@@ -57,7 +57,7 @@ function JobCard({ job, onStatusChange, onSalaryChange }: JobCardProps) {
             </div>
 
             <p className="job-date">
-                Applied: {job.appliedDate ?? "Not applied yet"}
+                <job.iconDate size={10} aria-hidden="true" />Applied: {job.appliedDate ?? "Not applied yet"}
             </p>
 
             <div className="job-controls">

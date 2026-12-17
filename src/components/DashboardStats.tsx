@@ -1,4 +1,11 @@
 import type { JobApplication, ApplicationStatus, WorkMode } from "../types/application";
+import {
+    BriefcaseBusiness,
+    Send,
+    CalendarDays,
+    Trophy
+} from "lucide-react";
+import WorkModeChart from "./WorkModeChart";
 
 interface DashboardStatsProps {
     jobs: JobApplication[];
@@ -34,22 +41,26 @@ function DashboardStats({ jobs }: DashboardStatsProps) {
         {
             label: "Total Applications",
             value: totalApplications,
-            theme: "purple"
+            theme: "purple",
+            icon: BriefcaseBusiness
         },
         {
             label: "Applied",
             value: statusStats.Applied,
-            theme: "orange"
+            theme: "orange",
+            icon: Send
         },
         {
             label: "Interviews",
             value: statusStats.Interview,
-            theme: "blue"
+            theme: "blue",
+            icon: CalendarDays
         },
         {
             label: "Offers Received",
             value: statusStats.Offer,
-            theme: "green"
+            theme: "green",
+            icon: Trophy
         }
     ];
 
@@ -67,10 +78,17 @@ function DashboardStats({ jobs }: DashboardStatsProps) {
             <div className="stats-grid">
 
                 {summaryCards.map(card => (
-                    <article key={card.label} className={`stat-card stat-${card.theme}`}>
-                        <span className="stat-label">
-                            {card.label}
-                        </span>
+                    <article
+                        key={card.label}
+                        className={`stat-card stat-${card.theme}`}
+                    >
+                        <div className="stat-header">
+                            <span className="stat-label">
+                                {card.label}
+                            </span>
+
+                            <card.icon size={22} aria-hidden="true" />
+                        </div>
 
                         <strong className="stat-value">
                             {card.value}
@@ -119,27 +137,14 @@ function DashboardStats({ jobs }: DashboardStatsProps) {
                 <article className="analytics-card">
 
                     <h3>Work Mode</h3>
-                    <p className="muted">Your job preferences</p>
+                    <p className="muted">Distribution of tracked applications</p>
 
                     <div className="mode-list">
-                        <div>
-                            <span>Remote</span>
-                            <strong>{workModeStats.Remote}</strong>
-                        </div>
-
-                        <div>
-                            <span>Hybrid</span>
-                            <strong>{workModeStats.Hybrid}</strong>
-                        </div>
-
-                        <div>
-                            <span>On-site</span>
-                            <strong>{workModeStats["On-site"]}</strong>
-                        </div>
+                        <WorkModeChart workModeStats={workModeStats} />
                     </div>
 
                     <div className="interview-summary">
-                        <span>Interview Percentage</span>
+                        <span>In Interview Stage</span>
                         <strong>{avgInterview.toFixed(2)}%</strong>
                     </div>
 

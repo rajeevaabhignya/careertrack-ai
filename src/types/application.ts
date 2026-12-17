@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 
 export type ApplicationStatus =
   | "Saved"
@@ -22,4 +23,8 @@ export interface JobApplication {
   appliedDate?: string;
   jobUrl?: string;
   notes?: string;
+  iconLocation: LucideIcon;
+  iconWorkMode: LucideIcon;
+  iconDate: LucideIcon;
+
 }
