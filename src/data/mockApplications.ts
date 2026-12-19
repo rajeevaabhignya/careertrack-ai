@@ -1,6 +1,5 @@
 
 import type { JobApplication } from "../types/application";
-import { MapPin, Laptop, CalendarDays } from "lucide-react";
 
 export const mockApplications: JobApplication[] = [
   {
@@ -12,9 +11,6 @@ export const mockApplications: JobApplication[] = [
     status: "Applied",
     salary: 65000,
     appliedDate: "2026-12-09",
-    iconLocation: MapPin,
-    iconWorkMode: Laptop,
-    iconDate: CalendarDays
   },
   {
     id: "2",
@@ -25,9 +21,6 @@ export const mockApplications: JobApplication[] = [
     status: "Interview",
     salary: 70000,
     appliedDate: "2026-12-10",
-    iconLocation: MapPin,
-    iconWorkMode: Laptop,
-    iconDate: CalendarDays
   },
   {
     id: "3",
@@ -36,8 +29,5 @@ export const mockApplications: JobApplication[] = [
     location: "Walldorf",
     workMode: "On-site",
     status: "Saved",
-    iconLocation: MapPin,
-    iconWorkMode: Laptop,
-    iconDate: CalendarDays
   }
 ];
