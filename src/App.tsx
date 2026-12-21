@@ -4,8 +4,10 @@ import type { ApplicationStatus, JobApplication } from './types/application';
 import JobCard from "./components/JobCard";
 import { mockApplications } from "./data/mockApplications";
 import DashboardStats from "./components/DashboardStats";
-import { LayoutDashboard, BriefcaseBusiness } from "lucide-react";
-
+import { LayoutDashboard, BriefcaseBusiness, Plus } from "lucide-react";
+import ConfirmDialog from "./components/ConfirmDialog";
+import AddApplicationForm from "./components/AddApplicationForm";
+import type { NewJobApplication } from "./types/application";
 
 
 function App() {
@@ -13,6 +15,9 @@ function App() {
   const description: string = "Your intelligent job application tracker";
   const version: number = 1.0;
   const [jobs, setJobs] = useState<JobApplication[]>(mockApplications);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const jobToDelete = jobs.find(job => job.id === deleteId);
+  const [showForm, setShowForm] = useState(false);
 
   function updateStatus(
     id: string,
@@ -30,6 +35,27 @@ function App() {
         job.id === id ? { ...job, salary: newSalary } : job)
     );
   }
+
+  function deleteApplication(id: string) {
+    setJobs(previousJobs => previousJobs.filter(job => job.id !== id));
+    setDeleteId(null);
+  }
+
+  function addApplication(application: NewJobApplication) {
+    const newJob: JobApplication = {
+      ...application,
+      id: crypto.randomUUID()
+    };
+
+    setJobs(previousJobs => [
+      ...previousJobs,
+      newJob
+    ]);
+
+    setShowForm(false);
+  }
+
+
 
 
 
@@ -92,25 +118,52 @@ function App() {
 
           <div className="section-heading">
             <h2>Job Applications</h2>
-            <span>{jobs.length} applications</span>
-          </div>
 
+            <div className="section-actions">
+              <span>{jobs.length} applications</span>
+
+              <button
+                type="button"
+                className="primary-button"
+                onClick={() => setShowForm(true)}
+                aria-expanded={showForm}
+                disabled={showForm}>
+                <Plus size={18} aria-hidden="true" />
+                Add Application
+              </button>
+            </div>
+          </div>
+          {showForm && (
+            <AddApplicationForm
+              onAdd={addApplication}
+              onCancel={() => setShowForm(false)}
+            />
+          )}
           <div className="jobs-grid">
 
             {jobs.map(job => (
               <JobCard
                 key={job.id}
                 job={job}
-                onStatusChange={status =>
-                  updateStatus(job.id, status)
-                }
-                onSalaryChange={salary =>
-                  updateSalary(job.id, salary)
-                }
+                onStatusChange={status => updateStatus(job.id, status)}
+                onSalaryChange={salary => updateSalary(job.id, salary)}
+                onDelete={() => setDeleteId(job.id)}
               />
             ))}
 
           </div>
+          {jobs.length === 0 && (
+            <div className="empty-state">
+              <BriefcaseBusiness
+                size={40}
+                aria-hidden="true"
+              />
+
+              <h3>No applications yet</h3>
+
+              <p>Add your first job application to get started.</p>
+            </div>
+          )}
 
         </section>
 
@@ -119,6 +172,15 @@ function App() {
         </footer>
 
       </main>
+      {jobToDelete && (
+        <ConfirmDialog
+          title="Delete application?"
+          description={`Are you sure you want to delete your application at ${jobToDelete.company}? This action cannot be undone.`}
+          confirmLabel="Delete Application"
+          onConfirm={() => deleteApplication(jobToDelete.id)}
+          onCancel={() => setDeleteId(null)}
+        />
+      )}
 
     </div>
   );
